@@ -1,58 +1,46 @@
 # BookLog 📚
 
-**BookLog** is a native Android application designed for bibliophiles to effortlessly catalog and manage their personal book collections. It combines the speed of barcode scanning with intelligent metadata enrichment to build a comprehensive digital library.
+<img src="booklog.png" width="128" alt="BookLog logo">
 
-<img src="booklog.png" width="128" alt="BookLog Logo">
+An Android app for keeping track of the books you own – and the ones you'd like to own.
 
-## Key Features
+Point your phone's camera at the barcode on the back of a book and BookLog adds it to your collection, complete with the cover, the author and a short description. No typing needed.
 
-### 🔍 Effortless Cataloging
-- **Barcode Scanner**: Quickly add books to your collection by scanning their ISBN barcodes using the integrated CameraX and Google ML Kit scanner.
-- **Manual Search**: Search the Google Books and Open Library databases directly to find and add books manually.
+## What you can do
 
-### ✨ Intelligent Metadata Enrichment
-- **Automatic Details**: The app automatically fetches high-quality cover art, synopses, and ISBN data.
-- **Hybrid Source Logic**: Utilizes both Google Books and Open Library APIs to ensure the best possible data coverage.
-- **Pseudonym Handling**: Smart matching logic that connects different author names (e.g., pen names vs. real names like Edward Marston/Keith Miles) to ensure your collection stays accurate.
+- **Scan to add** – scan a book's barcode and it's added in seconds.
+- **Search to add** – no barcode? Search by title or author instead.
+- **Browse your library** – a tidy, scrollable list of your books with their covers, plus an A–Z index to jump through quickly.
+- **Find a book fast** – search your collection or filter it by author.
+- **Read the details** – tap any book to see its full description.
+- **Keep a wishlist** – mark books you want but don't have yet, and flip between your collection and your wishlist with one tap.
+- **Works offline** – your library lives on your phone, so you can browse it anywhere.
 
-### 🛠 Background Maintenance
-- **Auto-Update Worker**: A background process runs every 12 hours to check for better cover images or more detailed descriptions, keeping your library up-to-date even when the app is closed.
+## Nice touches
 
-### 📖 Collection Management
-- **Offline Access**: Your entire collection is stored locally using a Room database, meaning you can browse your library without an internet connection.
-- **Search & Filter**: Quickly find any book in your collection with a responsive search bar and author-based filtering.
-- **Detailed View**: View full synopses and metadata for every book in an elegant, modern bottom sheet interface.
+- **Gets better on its own** – every so often the app quietly looks for a sharper cover or a fuller description and updates your books for you.
+- **Knows about pen names** – authors who write under more than one name are kept together, so your shelves stay tidy.
 
-## How It Looks
+Book details come from Google Books and Open Library.
 
-BookLog features a clean, minimalist design following modern Android UI principles:
-- **Main Dashboard**: A scrollable list of your books with high-resolution thumbnails and clear typography.
-- **Interactive FAB**: A single-tap Floating Action Button to launch the scanner immediately.
-- **Light & Airy**: A white-themed interface with light status bars for a modern look and feel.
+## How it's built
 
-## Tech Stack
+- **Language:** Kotlin, native Android.
+- **Barcode scanning:** **CameraX** for the camera, with **Google ML Kit** reading the barcode.
+- **Book information:** fetched from the **Google Books** and **Open Library** APIs using **Retrofit**.
+- **Saving your library:** stored on the phone in a **Room** database, so it works offline.
+- **Cover images:** loaded and cached with **Glide**.
+- **Background updates:** **WorkManager** runs the automatic improvement check every 12 hours.
 
-- **Language**: Kotlin
-- **Architecture**: MVVM / Repository Pattern
-- **Local Storage**: Room Persistence Library
-- **Networking**: Retrofit + OkHttp
-- **Imaging**: Glide for smooth image loading and caching
-- **Scanning**: CameraX + Google ML Kit Barcode Scanning
-- **Background Tasks**: WorkManager for periodic enrichment
+## Running it yourself
 
-## Getting Started
+You'll need **Android Studio**, **JDK 17**, and a phone or emulator on **Android 7.0 (API 24)** or newer.
 
-### Prerequisites
-- Android Studio Ladybug (or newer)
-- Android SDK 24+ (Min SDK)
-- JDK 17
+1. Clone the repo and open it in Android Studio.
+2. *(Optional)* Add a Google Books API key to `local.properties` so lookups aren't rate-limited:
+   ```
+   google.books.api.key=YOUR_KEY
+   ```
+3. Press **Run**.
 
-### Setup
-1. **Clone the repository.**
-2. **Open in Android Studio.**
-3. **API Key (Optional)**: 
-   Add `google.books.api.key=YOUR_KEY` to your `local.properties` file to avoid rate-limiting on Google Books requests.
-4. **Run**: Deploy to your physical device or emulator.
-
----
-*Developed for Android with ☕ and ❤️.*
+Tests live in `app/src/test` and can be run from Android Studio or with `./gradlew test`.

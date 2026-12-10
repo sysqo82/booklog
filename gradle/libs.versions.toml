@@ -1,12 +1,12 @@
 [versions]
-agp = "9.3.1"
+agp = "9.5.3"
 appcompat = "1.8.0"
 barcodeScanning = "17.3.0"
 camera = "1.6.1"
 constraintlayout = "2.2.2"
 glide = "5.0.9"
-googleDevtoolsKsp = "2.3.11"
-kotlin = "2.4.10"
+googleDevtoolsKsp = "2.3.15"
+kotlin = "2.5.0"
 lifecycleRuntimeKtx = "2.11.0"
 loggingInterceptor = "5.5.0"
 material = "1.14.0"
@@ -17,6 +17,7 @@ room = "2.8.4"
 workRuntimeKtx = "2.11.2"
 zxingAndroidEmbedded = "4.3.0"
 junit = "4.13.2"
+robolectric = "4.18.1"
 
 [libraries]
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -41,6 +42,7 @@ play-services-code-scanner = { group = "com.google.android.gms", name = "play-se
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit2" }
 zxing-android-embedded = { group = "com.journeyapps", name = "zxing-android-embedded", version.ref = "zxingAndroidEmbedded" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
